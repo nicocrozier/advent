@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b1324">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>The Advent House</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23f3dfb0' d='M32 2l7 20 21 1-17 12 6 21-17-12-17 12 6-21L4 23l21-1z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/main.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/main-advent.webp">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage" class="phase-loading">
+  <div id="backdrop" class="layer"></div>
+
+  <!-- the building: main-advent underneath, Main.png on top until the truck wipes it away -->
+  <div id="world" class="layer">
+    <img class="w-advent" src="assets/img/main-advent.webp" alt="" draggable="false">
+    <div id="doors"></div>
+    <img class="w-main" src="assets/img/main.webp" alt="" draggable="false">
+    <div id="lamps"></div>
+    <div id="worldcast"></div>
+  </div>
+
+  <!-- one day's room and its door close-up, placed on the building -->
+  <div id="room" class="layer"><img alt="" draggable="false"><div class="r-warm"></div></div>
+  <div id="closeup" class="layer">
+    <img class="c-base" alt="" draggable="false">
+    <div class="c-glow"></div>
+    <div class="c-flapwrap"></div>
+  </div>
+
+  <div id="vignette"></div>
+  <div id="cast"></div>
+  <canvas id="fx"></canvas>
+  <div id="flash"></div>
+
+  <div id="ui">
+    <div id="intro">
+      <div class="i-kicker">December</div>
+      <h1 class="i-title"></h1>
+      <div class="i-tap pill"></div>
+    </div>
+    <div id="gift"></div>
+    <div id="note"></div>
+    <div id="casttop"></div>
+    <div id="hint" class="pill" aria-live="polite"></div>
+    <div id="tag"></div>
+    <svg id="ring" viewBox="0 0 100 100" aria-hidden="true">
+      <circle class="r-track" cx="50" cy="50" r="42"/>
+      <circle class="r-fill" cx="50" cy="50" r="42"/>
+    </svg>
+    <button id="back" class="glass" aria-label="Back to the house">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button id="mute" class="glass" aria-label="Mute">
+      <svg viewBox="0 0 24 24" class="on"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>
+      <svg viewBox="0 0 24 24" class="off"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M17 9l5 6M22 9l-5 6"/></svg>
+    </button>
+  </div>
+
+  <div id="loader"><div class="l-star"></div><div class="l-bar"><i></i></div></div>
+</div>
+
+<script src="gifts.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
