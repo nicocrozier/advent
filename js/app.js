@@ -624,7 +624,7 @@
     const front = `<div class="face front"><div class="seal">${d}</div><div class="f-title">A gift for you</div><div class="f-sub">${touch ? 'Tap' : 'Click'} to unwrap</div></div>`;
     const bNote = gift.note ? `<div class="b-note">${esc(gift.note)}</div>` : '';
     if (gift.type === 'photo') {
-      inner = `<div class="polaroid"><div class="ph"><img src="${esc(gift.src)}" alt=""></div><div class="cap">${esc(gift.caption || title)}</div></div>`;
+      inner = `<div class="polaroid"><div class="ph"><img src="${esc(gift.src)}" alt=""${gift.focus ? ` style="object-position:${esc(gift.focus)}"` : ''}></div><div class="cap">${esc(gift.caption || title)}</div></div>`;
     } else if (gift.type === 'card') {
       inner = `<div class="gcard"><div class="in">${front}
         <div class="face back"><div class="b-title">${esc(title)}</div>${bNote}
