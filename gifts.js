@@ -34,7 +34,7 @@ window.ADVENT_CONFIG = {
   signature: "With love",           // signs every message
 
   days: {
-    1:  { title: "Your new planner",
+    1:  { title: "planner time",
           gift: { type: "download", note: "Undated, so it starts whenever you do. Pick Monday or Sunday weeks, in any colour you like.",
             files: [
               { label: "Monday start · Set 1", src: "assets/gifts/day01/Undated-Planner-Mon-Start-Set1.zip",
@@ -53,7 +53,7 @@ window.ADVENT_CONFIG = {
           gift: { type: "photo", src: "assets/gifts/day02/photo.webp", caption: "Molly in a Paris apartment", focus: "35% 50%" },
           message: "Day two. Somewhere in this house, a dachshund is very proud of you." },
     3:  { title: "A memory",
-          gift: { type: "photo", src: "assets/gifts/day03/photo.webp", focus: "100% 50%" },
+          gift: { type: "photo", src: "assets/gifts/day03/photo.webp", caption: "sf", focus: "100% 50%" },
           message: "Day three. Tonight calls for something sparkling." },
     4:  { title: "A new Aritzia coat",
           gift: { type: "card", note: "It's wrapped and waiting for you. Come and find me." },
