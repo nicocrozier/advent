@@ -58,7 +58,7 @@ window.ADVENT_CONFIG = {
     4:  { title: "A new Aritzia coat",
           gift: { type: "card", note: "It's wrapped and waiting for you. Come and find me." },
           message: "Day four. The puppy in the attic says hello." },
-    5:  { title: "Golden hour",
+    5:  { title: "shmoopy",
           gift: { type: "photo", src: "assets/gifts/day05/photo.webp" },
           message: "Day five. Warm socks, warm drinks, warm hearts." },
     6:  { title: "Books by the fire",
