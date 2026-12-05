@@ -59,7 +59,7 @@ window.ADVENT_CONFIG = {
           gift: { type: "card", note: "It's wrapped and waiting for you. Come and find me." },
           message: "Day four. The puppy in the attic says hello." },
     5:  { title: "Golden hour",
-          gift: { type: "card", label: "Open your gift", url: "https://example.com", note: "Placeholder gift card" },
+          gift: { type: "photo", src: "assets/gifts/day05/photo.webp" },
           message: "Day five. Warm socks, warm drinks, warm hearts." },
     6:  { title: "Books by the fire",
           gift: { type: "note", text: "Placeholder note for day 6." },
