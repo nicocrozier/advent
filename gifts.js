@@ -50,7 +50,7 @@ window.ADVENT_CONFIG = {
             ] },
           message: "December is here. One little door a day, all the way to Christmas." },
     2:  { title: "A little something",
-          gift: { type: "photo", src: "assets/gifts/day02/photo.webp", focus: "35% 50%" },
+          gift: { type: "photo", src: "assets/gifts/day02/photo.webp", caption: "Molly in a Paris apartment", focus: "35% 50%" },
           message: "Day two. Somewhere in this house, a dachshund is very proud of you." },
     3:  { title: "A memory",
           gift: { type: "photo", src: "assets/gifts/day03/photo.webp", focus: "100% 50%" },
