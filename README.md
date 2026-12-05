@@ -1,4 +1,4 @@
-# The Advent House
+# Advent for Molly
 
 A 25-door advent calendar website. The door for each day glows on its date. Press and hold it to open it.
 
@@ -9,13 +9,16 @@ Everything you'd want to change is in **`gifts.js`**:
 - the signature under each message
 - each day's gift and note
 
-There are three kinds of gift:
+There are four kinds of gift:
 
-| type    | what it looks like                              | fields                                   |
-|---------|-------------------------------------------------|------------------------------------------|
-| `photo` | a Polaroid that develops                        | `src`, `caption`                         |
-| `card`  | a gift card you tap to flip; shows a link button | `url`, `label`, `code` (optional), `note` (optional) |
-| `note`  | a letter                                        | `text`                                   |
+| type       | what it looks like                              | fields                                   |
+|------------|-------------------------------------------------|------------------------------------------|
+| `photo`    | a Polaroid that develops                        | `src`, `caption`                         |
+| `card`     | a gift card you tap to flip; shows a link button | `url`, `label`, `code` (optional), `note` (optional) |
+| `download` | a gift card you tap to flip; shows a list of files to download | `files` (each: `label`, `src`, optional `detail` and `swatches`), `note` (optional) |
+| `note`     | a letter                                        | `text`                                   |
+
+Files to download go in `assets/gifts/dayNN/`. The file size shows up on its own.
 
 Put your own photos in `assets/gifts/` and point `src` at them, for example `"assets/gifts/day05.jpg"`. Keep each photo under about 1 MB so it loads fast on a phone.
 

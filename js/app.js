@@ -1,4 +1,4 @@
-/* The Advent House: screens, camera and animation.
+/* Advent for Molly: screens, camera and animation.
    Phases: loading -> intro -> calendar -> zoom -> door -> opening -> room (gift) -> note -> back to calendar */
 (function () {
   'use strict';
@@ -345,11 +345,22 @@
   function preloadDay(d) { loadImg(`assets/img/door/${two(d)}.webp`); loadImg(`assets/img/room/${two(d)}.webp`); }
 
   /* ---------- intro ---------- */
+  // the title, with little linking words ("for", "of", "&") set small between the big ones
+  function setTitle(el, text) {
+    const words = String(text || '').trim().split(/\s+/);
+    el.textContent = '';
+    words.forEach((w, i) => {
+      if (i) el.append(' ');
+      if (i > 0 && i < words.length - 1 && /^(for|of|and|&|to|with|from)$/i.test(w)) {
+        const s = document.createElement('span'); s.className = 'i-small'; s.textContent = w; el.append(s);
+      } else el.append(w);
+    });
+  }
   async function boot() {
     FX.init($('#fx'));
     buildDoors();
     onResize();
-    introEl.querySelector('.i-title').textContent = CFG.title;
+    setTitle(introEl.querySelector('.i-title'), CFG.title);
     introEl.querySelector('.i-tap').textContent = CFG.subtitle || (touch ? 'Tap anywhere to begin' : 'Click anywhere to begin');
     document.title = CFG.title;
     muteBtn.classList.toggle('muted', A.muted);
@@ -609,14 +620,25 @@
     const title = day.title || 'Day ' + d;
     cameo = peek(L.days[d].cameo, L.days[d].cameo === 'star' ? 'top' : (d % 2 ? 'left' : 'right'));
     let inner = '';
+    const wrapped = gift.type === 'card' || gift.type === 'download';
+    const front = `<div class="face front"><div class="seal">${d}</div><div class="f-title">A gift for you</div><div class="f-sub">${touch ? 'Tap' : 'Click'} to unwrap</div></div>`;
+    const bNote = gift.note ? `<div class="b-note">${esc(gift.note)}</div>` : '';
     if (gift.type === 'photo') {
       inner = `<div class="polaroid"><div class="ph"><img src="${esc(gift.src)}" alt=""></div><div class="cap">${esc(gift.caption || title)}</div></div>`;
     } else if (gift.type === 'card') {
-      inner = `<div class="gcard"><div class="in">
-        <div class="face front"><div class="seal">${d}</div><div class="f-title">A gift for you</div><div class="f-sub">${touch ? 'Tap' : 'Click'} to unwrap</div></div>
-        <div class="face back"><div class="b-title">${esc(title)}</div>${gift.note ? `<div class="b-note">${esc(gift.note)}</div>` : ''}
+      inner = `<div class="gcard"><div class="in">${front}
+        <div class="face back"><div class="b-title">${esc(title)}</div>${bNote}
           ${gift.code ? `<div class="b-code" title="Copy">${esc(gift.code)}</div>` : ''}
           ${gift.url ? `<a class="btn" href="${esc(gift.url)}" target="_blank" rel="noopener">${esc(gift.label || 'Open your gift')}</a>` : ''}</div>
+      </div></div>`;
+    } else if (gift.type === 'download') {
+      const rows = (gift.files || []).map(f => `<a class="dl" href="${esc(f.src)}" download>
+          <span class="ic">${DL_ICON}</span>
+          <span class="tx"><span class="t">${esc(f.label || String(f.src).split('/').pop())}</span>
+            <span class="s">${swatchList(f.swatches).map(([name, c]) => `<i class="sw" title="${esc(name)}" style="background:${esc(c)}"></i>`).join('')}${f.detail ? `<span class="d">${esc(f.detail)}</span>` : ''}</span></span>
+          <span class="z">${esc(f.size || '')}</span></a>`).join('');
+      inner = `<div class="gcard dcard"><div class="in">${front}
+        <div class="face back"><div class="b-title">${esc(title)}</div>${bNote}<div class="dl-list">${rows}</div></div>
       </div></div>`;
     } else {
       inner = `<div class="letter"><div class="l-title">${esc(title)}</div><div class="l-text">${esc(gift.text || '')}</div></div>`;
@@ -624,6 +646,14 @@
     giftEl.innerHTML = `<div class="g-wrap"><div class="g-kicker">December ${d}</div>${inner}</div>`;
     giftEl.classList.toggle('side', vw / vh > 1.15 && vw > 820);
     const wrap = giftEl.firstChild;
+    giftEl.querySelectorAll('.dl').forEach(a => { // fill in file sizes the config left out
+      const z = a.querySelector('.z');
+      if (z.textContent) return;
+      fetch(a.getAttribute('href'), { method: 'HEAD' }).then(r => {
+        const n = +r.headers.get('content-length');
+        if (r.ok && n) z.textContent = n >= 1e6 ? Math.round(n / 1e6) + ' MB' : Math.max(1, Math.round(n / 1e3)) + ' KB';
+      }).catch(() => {});
+    });
     await wait(2300);
     if (phase !== 'gift') return;
     giftEl.classList.add('show');
@@ -636,8 +666,11 @@
       FX.burst(r.left + r.width / 2, r.top + r.height / 2, 40, { speed: 420, life: 1.3, w: r.width * 0.8, h: r.height * 0.6 });
     }, 900);
     if (d === 25) christmasFinale();
-    hint(gift.type === 'card' ? (touch ? 'Tap the card to unwrap it' : 'Click the card to unwrap it') : (touch ? 'Tap anywhere to continue' : 'Click anywhere to continue'), 2600);
+    hint(wrapped ? (touch ? 'Tap the card to unwrap it' : 'Click the card to unwrap it') : (touch ? 'Tap anywhere to continue' : 'Click anywhere to continue'), 2600);
   }
+  // swatches can be ["#hex", ...] or { Name: "#hex", ... }
+  const swatchList = sw => !sw ? [] : Array.isArray(sw) ? sw.map(c => [c, c]) : Object.entries(sw);
+  const DL_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path class="arrow" d="M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/><path class="check" d="M3.5 8.5 6.5 11.5 12.5 4.5"/></svg>';
   function christmasFinale() {
     FX.rain(240); A.chord(); setTimeout(() => A.sparkle(10, { gain: 0.05 }), 600);
     const h = Math.min(vw / ASPECT.lights, vh * 0.3), lights = castImg('lights', h);
@@ -649,6 +682,15 @@
     if (phase !== 'gift' || !(performance.now() - giftShownAt > 900)) return;
     const card = e.target.closest('.gcard');
     if (e.target.closest('.btn')) return;
+    const dl = e.target.closest('.dl');
+    if (dl && card && card.classList.contains('flipped')) { // the browser downloads it; we just celebrate
+      dl.classList.add('got');
+      A.sparkle(4, { gain: 0.05 });
+      const r = dl.getBoundingClientRect();
+      FX.burst(r.left + 26, r.top + r.height / 2, 18, { speed: 240, life: 0.9, size: 5 });
+      return;
+    }
+    if (dl) e.preventDefault(); // tapped before the card was unwrapped
     const code = e.target.closest('.b-code');
     if (code) {
       const txt = code.textContent;
@@ -662,7 +704,8 @@
       A.play('woosh', { gain: 0.5, rate: 1.2 }); A.sparkle(6, { gain: 0.05 });
       const r = card.getBoundingClientRect();
       FX.burst(r.left + r.width / 2, r.top + r.height / 2, 50, { speed: 480, life: 1.2, w: r.width, h: r.height * 0.5 });
-      hint(touch ? 'Tap outside the card to continue' : 'Click outside the card to continue', 1800);
+      if (card.classList.contains('dcard')) hint(touch ? 'Tap to download · tap outside to go on' : 'Click to download · click outside to go on', 1400);
+      else hint(touch ? 'Tap outside the card to continue' : 'Click outside the card to continue', 1800);
       return;
     }
     if (card) return;
@@ -799,6 +842,7 @@
     if (e.repeat) return;
     if (e.key === 'Escape') { if (['door', 'room', 'gift', 'note'].includes(phase)) goHome(); return; }
     if (e.key === ' ' || e.key === 'Enter') {
+      if (e.key === 'Enter' && e.target.closest && e.target.closest('#gift a')) return; // let a focused link work
       e.preventDefault();
       if (phase === 'intro') begin();
       else if (phase === 'calendar' && today >= 1) {

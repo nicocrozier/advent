@@ -4,7 +4,7 @@
    Each day has:
      title    shown on the gift card
      message  the note on the screen after the gift
-     gift     one of three kinds:
+     gift     one of four kinds:
 
        { type: "photo", src: "assets/gifts/day01.jpg", caption: "..." }
            a photo that develops like a Polaroid.
@@ -17,18 +17,37 @@
        { type: "note", text: "..." }
            a simple letter.
 
+       { type: "download", note: "...", files: [
+           { label: "...", src: "assets/gifts/day01/file.zip", detail: "...", swatches: { Black: "#2b2b2b" } },
+         ] }
+           a gift card that flips over to show a list of files to download.
+           Put the files in site/assets/gifts/dayNN/. detail and swatches are optional;
+           the file size is filled in automatically.
+
    Everything below is a placeholder.
    ============================================================ */
 
 window.ADVENT_CONFIG = {
   year: 2026,                       // the December this calendar is for
-  title: "The Advent House",        // shown on the first screen
+  title: "Advent for Molly",        // shown on the first screen
   subtitle: "",                     // leave empty for "Tap anywhere to begin" (or "Click" on a computer)
   signature: "With love",           // signs every message
 
   days: {
-    1:  { title: "The first window",
-          gift: { type: "photo", src: "assets/img/window/01.webp", caption: "Placeholder photo for day 1" },
+    1:  { title: "Your new planner",
+          gift: { type: "download", note: "Undated, so it starts whenever you do. Pick Monday or Sunday weeks, in any colour you like.",
+            files: [
+              { label: "Monday start · Set 1", src: "assets/gifts/day01/Undated-Planner-Mon-Start-Set1.zip",
+                swatches: { Black: "#2b2b2b", Blush: "#d6c0bf", Espresso: "#735540", Ivory: "#f5f3ef" } },
+              { label: "Monday start · Set 2", src: "assets/gifts/day01/Undated-Planner-Mon-Start-Set2.zip",
+                swatches: { Periwinkle: "#d5d3e6", Sky: "#b6c8db", "Spring Pink": "#e6c6c8", Wine: "#52282b" } },
+              { label: "Sunday start · Set 1", src: "assets/gifts/day01/Undated-Planner-Sun-Start-Set1.zip",
+                swatches: { Black: "#2b2b2b", Blush: "#d6c0bf", Espresso: "#735540", Ivory: "#f5f3ef" } },
+              { label: "Sunday start · Set 2", src: "assets/gifts/day01/Undated-Planner-Sun-Start-Set2.zip",
+                swatches: { Periwinkle: "#d5d3e6", Sky: "#b6c8db", "Spring Pink": "#e6c6c8", Wine: "#52282b" } },
+              { label: "Bonus extras", src: "assets/gifts/day01/Undated-Planner-Bonus-Files.zip",
+                detail: "Stickers, covers & how-to" },
+            ] },
           message: "December is here. One little door a day, all the way to Christmas." },
     2:  { title: "A little something",
           gift: { type: "card", label: "Open your gift", url: "https://example.com", code: "PLACE-HOLD-0002", note: "Placeholder gift card" },
@@ -36,8 +55,8 @@ window.ADVENT_CONFIG = {
     3:  { title: "Champagne & caviar",
           gift: { type: "note", text: "Placeholder note for day 3. Write anything here: a memory, a promise, a plan." },
           message: "Day three. Tonight calls for something sparkling." },
-    4:  { title: "Up in the attic",
-          gift: { type: "photo", src: "assets/img/window/04.webp", caption: "Placeholder photo for day 4" },
+    4:  { title: "A new Aritzia coat",
+          gift: { type: "card", note: "It's wrapped and waiting for you. Come and find me." },
           message: "Day four. The puppy in the attic says hello." },
     5:  { title: "Golden hour",
           gift: { type: "card", label: "Open your gift", url: "https://example.com", note: "Placeholder gift card" },
