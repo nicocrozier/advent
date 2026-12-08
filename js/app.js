@@ -271,6 +271,16 @@
   const ASPECT = { 'dachshund-brown': 1200 / 684, 'dachshund-cream': 1200 / 692, 'dachshund-black': 1200 / 766, wolfhound: 1200 / 1057, teddy: 952 / 1200, caviar: 1200 / 961, star: 1102 / 1200, truck: 1800 / 932, lights: 1800 / 440 };
   const FACING = { 'dachshund-brown': 1, 'dachshund-black': 1, 'dachshund-cream': -1, wolfhound: -1, truck: 1 };
   const DOGS = ['dachshund-brown', 'dachshund-cream', 'dachshund-black', 'wolfhound'];
+  // extra animals come from assets/img/cast/cast.json (built by tools/build_extra_cast.py); missing is fine
+  const MORE = { puppy: [], pack: [], bear: [], plush: [], deer: [] };
+  fetch('assets/img/cast/cast.json').then(r => r.ok ? r.json() : {}).then(m => {
+    for (const [n, v] of Object.entries(m)) {
+      ASPECT[n] = v.aspect; FACING[n] = v.facing || 1;
+      if (/^(puppy|puppies|plush)-/.test(n)) DOGS.push(n);
+      const k = n.startsWith('puppies-') ? 'pack' : n.split('-')[0];
+      if (MORE[k]) MORE[k].push(n);
+    }
+  }).catch(() => {});
   function castImg(name, h, layer) {
     const img = new Image(); img.src = `assets/img/cast/${name}.webp`; img.alt = '';
     img.style.height = h + 'px'; img.style.width = (h * ASPECT[name]) + 'px';
@@ -291,14 +301,28 @@
       img.style.transform = `translate3d(${lerp(x0, x1, e)}px,${yy}px,0) rotate(${r}deg) scaleX(${flip})`;
     }, o.ease || E.linear).then(() => img.remove());
   }
+  // mum runs across, her puppies tumbling after her (small wolfhounds until real puppy art is added)
+  function parade() {
+    const mh = Math.min(vh * 0.5, 440), dur = 2300;
+    runAcross('wolfhound', { h: mh, dir: -1, dur, freq: 5.5, hop: 0.025, tilt: 1.5, sink: mh * 0.03 }).catch(() => {});
+    const singles = MORE.puppy.slice().sort(() => Math.random() - 0.5), packs = MORE.pack;
+    const crew = [];
+    if (packs.length) crew.push({ n: pick(packs), s: 0.5 });
+    (singles.length ? singles : ['wolfhound', 'wolfhound', 'wolfhound']).slice(0, 4).forEach(n => crew.push({ n, s: 0.3 }));
+    crew.forEach((c, i) => setTimeout(() => {
+      const h = mh * c.s * rand(0.9, 1.1);
+      A.play('bark', { rate: rand(1.5, 1.9), gain: 0.35 });
+      runAcross(c.n, { h, dir: -1, dur: dur - 250, freq: 9, hop: 0.07, tilt: 4, sink: h * 0.03 }).catch(() => {});
+    }, 450 + i * 330));
+  }
   // peek in from a corner and stay until told to leave; tap it for a bark or a sparkle
-  function peek(name, side, layer) {
+  function peek(name, side, layer, dx) {
     const h = Math.min(vh * (name === 'star' ? 0.2 : 0.27), name === 'star' ? 170 : 250), w = h * ASPECT[name];
     const img = castImg(name, h, layer); img.classList.add('tappable');
     const flip = side === 'left' ? ((FACING[name] || 1) === 1 ? 1 : -1) : ((FACING[name] || 1) === -1 ? 1 : -1);
     let x, y, hidden;
     if (side === 'top') { x = vw * 0.8 - w / 2; y = -h * 0.08; hidden = `translate3d(${x}px,${-h * 1.2}px,0)`; }
-    else { x = side === 'left' ? -w * 0.12 : vw - w * 0.88; y = vh - h * 0.94; hidden = `translate3d(${x}px,${vh + 10}px,0)`; }
+    else { x = (side === 'left' ? -w * 0.12 : vw - w * 0.88) + (dx || 0); y = vh - h * 0.94; hidden = `translate3d(${x}px,${vh + 10}px,0)`; }
     const shown = `translate3d(${x}px,${y}px,0)`;
     const sc = ` scaleX(${flip})`;
     img.style.transform = hidden + sc;
@@ -619,6 +643,11 @@
     const gift = day.gift || { type: 'note', text: 'A little surprise for day ' + d + '.' };
     const title = day.title || 'Day ' + d;
     cameo = peek(L.days[d].cameo, L.days[d].cameo === 'star' ? 'top' : (d % 2 ? 'left' : 'right'));
+    const pool = MORE.bear.concat(MORE.plush, MORE.deer);
+    if (pool.length) { // a stuffed bear, plush dog or deer keeps the cameo company
+      const wide = vw / vh > 1.15 && vw > 820, cameoLeft = L.days[d].cameo !== 'star' && d % 2;
+      extra.push(peek(pick(pool), wide || !cameoLeft ? 'left' : 'right', undefined, wide && cameoLeft ? Math.min(vh * 0.27, 250) * 0.9 : 0));
+    }
     let inner = '';
     const wrapped = gift.type === 'card' || gift.type === 'download';
     const front = `<div class="face front"><div class="seal">${d}</div><div class="f-title">A gift for you</div><div class="f-sub">${touch ? 'Tap' : 'Click'} to unwrap</div></div>`;
@@ -758,7 +787,7 @@
 
     A.play('woosh', { gain: 0.6, rate: 0.8 });
     A.muffle(false, 1.8); A.musicLevel(0.55, 2);
-    if (!fromDoor) runAcross('wolfhound', { h: Math.min(vh * 0.5, 440), dir: -1, dur: 2300, freq: 5.5, hop: 0.025, tilt: 1.5, sink: Math.min(vh * 0.5, 440) * 0.03 }).catch(() => {});
+    if (!fromDoor) parade();
     if (!fromDoor) setTimeout(() => A.play('bark', { rate: 0.7, gain: 0.55, pan: -0.2 }), 900);
     calX = L.days[d].door[0] + L.days[d].door[2] / 2;
     const target = calCam();

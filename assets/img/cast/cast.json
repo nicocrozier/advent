@@ -1,0 +1,66 @@
+{
+ "bear-blue": {
+  "aspect": 0.8955,
+  "facing": 1
+ },
+ "bear-green": {
+  "aspect": 0.8769,
+  "facing": 1
+ },
+ "bear-pink": {
+  "aspect": 0.9163,
+  "facing": 1
+ },
+ "bear-red": {
+  "aspect": 0.8699,
+  "facing": 1
+ },
+ "deer-1": {
+  "aspect": 0.8581,
+  "facing": 1
+ },
+ "deer-2": {
+  "aspect": 0.9097,
+  "facing": 1
+ },
+ "deer-3": {
+  "aspect": 1.2667,
+  "facing": 1
+ },
+ "deer-4": {
+  "aspect": 0.9798,
+  "facing": 1
+ },
+ "plush-dog-brown": {
+  "aspect": 1.3264,
+  "facing": 1
+ },
+ "plush-dog-cream": {
+  "aspect": 1.2212,
+  "facing": 1
+ },
+ "plush-dog-grey": {
+  "aspect": 1.5189,
+  "facing": 1
+ },
+ "plush-dog-tan": {
+  "aspect": 1.3814,
+  "facing": 1
+ },
+ "puppies-pack": {
+  "aspect": 3.1436,
+  "facing": 1
+ },
+ "puppy-collie": {
+  "aspect": 1.455,
+  "facing": 1
+ },
+ "puppy-husky": {
+  "aspect": 1.3706,
+  "facing": 1
+ },
+ "puppy-lab": {
+  "aspect": 1.4346,
+  "facing": 1
+ }
+}
