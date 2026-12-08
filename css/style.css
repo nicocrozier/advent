@@ -112,6 +112,7 @@ button { font: inherit; color: inherit; }
 
 #worldcast img { position: absolute; display: block; }
 .star {
+  width: 5.9%; /* placed over today's door by the script; this keeps it small until then */
   filter: drop-shadow(0 0 1.2em rgba(255, 220, 150, .9));
   animation: bob 3.2s ease-in-out infinite;
   opacity: 0; transition: opacity 1s;

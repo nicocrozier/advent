@@ -214,8 +214,9 @@
     }
     placeStar();
   }
+  const starDay = () => today >= 1 && today <= 25 && !opened.has(today) ? today : null;   // the star sits over today's door, until it is opened
   function placeStar() {
-    const d = today >= 1 && today <= 25 && !opened.has(today) ? today : null;
+    const d = starDay();
     if (!star) {
       star = new Image(); star.src = 'assets/img/cast/star.webp'; star.className = 'star'; worldcast.appendChild(star);
     }
@@ -305,6 +306,10 @@
   function parade() {
     const mh = Math.min(vh * 0.5, 440), dur = 2300;
     runAcross('wolfhound', { h: mh, dir: -1, dur, freq: 5.5, hop: 0.025, tilt: 1.5, sink: mh * 0.03 }).catch(() => {});
+    if (MORE.deer.length && Math.random() < 0.6) { // a deer leaps across just ahead of her
+      const dh = mh * 0.85; A.play('sleigh-bells', { gain: 0.4 });
+      runAcross(pick(MORE.deer), { h: dh, dir: -1, dur: 1900, freq: 5, hop: 0.2, tilt: 3, sink: dh * 0.03 }).catch(() => {});
+    }
     const singles = MORE.puppy.slice().sort(() => Math.random() - 0.5), packs = MORE.pack;
     const crew = [];
     if (packs.length) crew.push({ n: pick(packs), s: 0.5 });
@@ -418,7 +423,7 @@
     mainImg.classList.add('gone');
     phase = 'calendar';
     refreshDoors();
-    setTimeout(() => star && star.classList.add('show'), 300);
+    setTimeout(() => star && starDay() && star.classList.add('show'), 300);
     if (today >= 1 && today <= 25 && portrait()) { calX = L.days[today].door[0] + L.days[today].door[2] / 2; fly(calCam(), 1400, E.inOut); }
     calendarHint();
   }
@@ -431,7 +436,7 @@
     const dog = new Image(); dog.src = 'assets/img/cast/dachshund-brown.webp';
     Object.assign(truck.style, { width: pct(tw, WW), top: pct(ty, WH), left: pct(-tw - 40, WW) });
     Object.assign(dog.style, { width: pct(dogW, WW), top: pct(dogY, WH), left: pct(-dogW - 40, WW) });
-    worldcast.append(dog, truck);
+    worldcast.append(truck, dog);   // the dog runs in front of the truck, not behind it
     const order = []; for (let d = 1; d <= 25; d++) { const [x, , w] = L.days[d].door; order.push({ d, cx: x + w / 2 }); }
     order.sort((a, b) => a.cx - b.cx);
     const popped = new Set();
@@ -525,10 +530,11 @@
     A.muffle(true, 1.2); A.musicLevel(0.32, 1.2);
     A.play('woosh', { gain: 0.7 });
     A.play('sleigh-bells', { gain: 0.55, fadeOut: [2.6, 1.4] });
-    const dog = pick(['dachshund-cream', 'dachshund-black', 'dachshund-brown']);
-    const dir = FACING[dog];
-    setTimeout(() => { A.play('bark', { gain: 0.7, delay: 0.35, pan: dir * 0.3, rate: rand(0.95, 1.12) }); }, 380);
-    runAcross(dog, { h: Math.min(vh * 0.4, 360), dir, dur: 1250, sink: Math.min(vh * 0.4, 360) * 0.04, delay: 0 }).catch(() => {});
+    const deer = MORE.deer.length && Math.random() < 0.4;      // sometimes a deer bounds past instead of a dachshund
+    const dog = deer ? pick(MORE.deer) : pick(['dachshund-cream', 'dachshund-black', 'dachshund-brown']);
+    const dir = FACING[dog], dh = deer ? Math.min(vh * 0.5, 440) : Math.min(vh * 0.4, 360);
+    if (!deer) setTimeout(() => { A.play('bark', { gain: 0.7, delay: 0.35, pan: dir * 0.3, rate: rand(0.95, 1.12) }); }, 380);
+    runAcross(dog, deer ? { h: dh, dir, dur: 1500, freq: 5, hop: 0.2, tilt: 3, sink: dh * 0.03 } : { h: dh, dir, dur: 1250, sink: dh * 0.04, delay: 0 }).catch(() => {});
 
     const target = doorCam(cur);
     const [scx, scy] = toScreen(cur.fcx, cur.fcy);
@@ -808,7 +814,7 @@
       FX.burst(sx, sy, 40, { speed: 300, life: 1.4, w: w * cam.z, h: h * cam.z });
       A.sparkle(6, { gain: 0.05 });
     }
-    if (star && today >= 1 && today <= 25 && !opened.has(today)) star.classList.add('show');
+    if (star && starDay()) star.classList.add('show');
     calendarHint();
   }
 
