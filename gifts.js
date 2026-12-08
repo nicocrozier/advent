@@ -73,7 +73,7 @@ window.ADVENT_CONFIG = {
           ] },
           message: "Day eight. The whole house smells like pie." },
     9:  { title: "Teddy bears' attic",
-          gift: { type: "note", text: "Placeholder note for day 9." },
+          gift: { type: "photo", src: "assets/gifts/day09/photo.webp" },
           message: "Day nine. Every bear deserves a hug today." },
     10: { title: "The dog shop",
           gift: { type: "photo", src: "assets/img/window/10.webp", caption: "Placeholder photo for day 10" },
