@@ -68,7 +68,9 @@ window.ADVENT_CONFIG = {
           gift: { type: "photo", src: "assets/gifts/day07/photo.webp" },
           message: "Day seven. May I have this dance?" },
     8:  { title: "Something baking",
-          gift: { type: "card", label: "Open your gift", url: "https://example.com", note: "Placeholder gift card" },
+          gift: { type: "download", note: "Cozy home stickers, ready to download.", files: [
+            { label: "Cozy Home Stickers", src: "assets/gifts/day08/Cozy-Home-Stickers.zip" },
+          ] },
           message: "Day eight. The whole house smells like pie." },
     9:  { title: "Teddy bears' attic",
           gift: { type: "note", text: "Placeholder note for day 9." },
